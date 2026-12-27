@@ -190,7 +190,7 @@
 2. Сервис прогнозирования (`services/predictor/app/`): загрузчик чекпоинтов, конструктор признаков, ансамблевый инференс, REST API, RabbitMQ-консьюмер.
 3. Сервис приёма телеметрии (`services/worker/worker.py`).
 4. Эмулятор скважины (`services/simulator/simulator.py`).
-5. Панель мониторинга (`services/dashboard/app.py`).
+5. Веб-панель DrillingForecast (`services/dashboard/frontend/` — React + TypeScript + ECharts; `services/dashboard/Dockerfile`, `nginx.conf`; BFF-эндпоинты `/api/*` в `services/predictor/app/analytics.py`).
 6. Инфраструктура: PostgreSQL, Eclipse Mosquitto, RabbitMQ, Docker Compose.
 7. Интеграция в `DrillingMonitorApi`: расширенный файл прогнозов (модели CNN и MT-TCN).
 
@@ -328,11 +328,13 @@
 
 ![Рисунок 6 — Схема развёртывания в Docker Compose](figures/04_deployment.png)
 
-Последовательность запуска: `docker compose up -d --build` → PostgreSQL инициализируется схемой из `db/schema.sql`; `etl` загружает данные и метрики и завершается; `predictor` загружает ансамбли и регистрирует их в `model_registry`; `worker` подключается к MQTT и RabbitMQ; `dashboard` доступна на порту 8501, API — на порту 8000 (`/docs`). Демонстрация потокового сценария: `docker compose --profile demo up simulator` (или `docker compose run --rm simulator`).
+Последовательность запуска: `docker compose up -d --build` → PostgreSQL инициализируется схемой из `db/schema.sql`; `etl` загружает данные и метрики и завершается; `predictor` загружает ансамбли и регистрирует их в `model_registry`; `worker` подключается к MQTT и RabbitMQ; `dashboard` доступна на порту 8501, API — на порту 8000 (`/docs`). Демонстрация потокового сценария: `docker compose --profile demo up simulator` (или `docker compose run --rm --no-deps simulator`).
+
+**Веб-панель DrillingForecast.** Интерфейс мониторинга реализован как одностраничное приложение (SPA) на React 18 + TypeScript + Vite; графики построены на ECharts. Сборка выполняется в многоэтапном Docker-образе (`node:22-alpine` → `nginx:1.27-alpine`): nginx раздаёт статику и проксирует маршруты `/api/`, `/predict`, `/models`, `/health`, `/docs`, `/openapi.json` в сервис `predictor`, а SPA-маршруты (`/forecast`, `/quality`, `/anomalies`, `/data`, `/about`) обслуживаются через `try_files` с fallback на `index.html`. Для панели в `predictor` добавлен слой BFF-эндпоинтов `/api/*` (`analytics.py`): `/api/wells`, `/api/overview` (KPI, живые метрики по сохранённым прогнозам, исследовательские метрики, топ аномалий), `/api/series` (ряды «факт vs прогноз» и породы), `/api/anomalies` (отклонения с настраиваемыми порогами), `/api/model-metrics`, `/api/measurements` (фильтры, сортировка, пагинация). Страницы панели: «Обзор» (KPI, интерактивный график с dataZoom, график ошибки, сравнение моделей, литология, последние отклонения), «Прогноз и факт» (таблица с сортировкой и экспортом CSV, расчёт прогноза на произвольной глубине через `POST /predict`), «Качество моделей» (исследовательские и онлайн-метрики), «Аномалии» (пороги |ΔM| и |ΔP|, статистика и журнал), «Данные ГТИ» (поиск, фильтры по породе и флагу, сортировка, экспорт всего отфильтрованного набора), «О системе» (архитектура, API, состояние сервисов). Внешний вид панели приведён на рисунках 7–9.
 
 **Защита информации.** В прототипе: валидация всех входящих сообщений, параметризованные SQL-запросы (SQLAlchemy), отсутствие передачи секретов в репозитории (`.env` в `.gitignore`, пример — `.env.example`), CORS и OpenAPI, ограничение томов только чтением. Для промышленного контура предусмотрено: TLS для MQTT (8883) и AMQP (5671), отключение анонимного доступа, хранение паролей в секретах, JWT/Keycloak для API, RBAC, аудит, резервное копирование PostgreSQL, мониторинг (Prometheus/Grafana), сетевые политики.
 
-**Эксплуатационная документация.** В репозитории размещены `README.md` курсовой работы, `integration/README.md` (запуск, переменные окружения, API), `models/README.md` (происхождение артефактов), комментарии в коде; предусмотрены автоматические тесты (`pytest`) и скрипты бенчмарка.
+**Эксплуатационная документация.** В репозитории размещены `README.md` курсовой работы, `integration/README.md` (запуск, переменные окружения, REST API и BFF-эндпоинты панели, разработка фронтенда), `models/README.md` (происхождение артефактов), `presentation/README.md` (состав презентации и речь к выступлению), комментарии в коде; предусмотрены автоматические тесты (`pytest`) и скрипты бенчмарка.
 
 ### 3.3. Анализ результатов исследования интеграционных решений
 
@@ -473,9 +475,14 @@ coursework/
 ├── README.md                     # обзор курсовой, быстрый старт
 ├── docs/
 │   ├── report.md                 # исходный текст отчёта
-│   ├── Курсовая_работа.docx      # отчёт (Word)
+│   ├── Курсовая_работа.docx      # пояснительная записка (Word, 39 с.)
 │   ├── Задание_на_КР.docx        # задание по шаблону
-│   └── figures/                  # 6 рисунков (PNG)
+│   └── figures/                  # 9 рисунков и скриншоты веб-панели
+├── presentation/
+│   ├── Презентация_к_защите.pptx # презентация для семинара (16:9)
+│   ├── Презентация_к_защите.pdf  # PDF-версия
+│   ├── Речь_к_выступлению.md     # тезисы и тайминг выступления
+│   └── build_presentation.py     # скрипт сборки презентации
 ├── diagrams/                     # исходники Mermaid
 ├── data/
 │   ├── raw/data.xlsx             # исходные данные (2 листа)
@@ -491,10 +498,10 @@ coursework/
     ├── common/                   # SQLAlchemy-схема, настройки
     ├── services/
     │   ├── etl/                  # ETL Excel → PostgreSQL
-    │   ├── predictor/            # FastAPI + ансамбли + RabbitMQ consumer
+    │   ├── predictor/            # FastAPI + ансамбли + BFF /api/* + RabbitMQ consumer
     │   ├── worker/               # MQTT → БД → RabbitMQ
     │   ├── simulator/            # эмулятор скважины
-    │   └── dashboard/            # Веб-панель DrillingForecast (React + ECharts)
+    │   └── dashboard/            # nginx + React/TypeScript/ECharts (frontend/)
     ├── scripts/                  # schema, export champions, benchmark, ensemble
     └── tests/                    # 15 pytest-тестов
 ```
@@ -506,7 +513,8 @@ coursework/
 cd coursework/integration
 cp .env.example .env
 docker compose up -d --build
-docker compose run --rm simulator          # демонстрация потокового сценария (5190–5411 м)
+docker compose run --rm --no-deps simulator   # демонстрация потокового сценария (5190–5411 м)
+# панель: http://localhost:8501, Swagger: http://localhost:8501/docs
 
 # 2. Локальные тесты (без Docker)
 pip install -r tests/requirements-dev.txt
