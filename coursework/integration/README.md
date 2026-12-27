@@ -16,7 +16,7 @@
 | `predictor-consumer` | тот же образ | Чтение `predict.requests`, расчёт, запись `predictions`, событие в `predict.results` | — |
 | `worker` | `services/worker/Dockerfile` | Приём MQTT, Pydantic-валидация, UPSERT в `measurements`, публикация задания | — |
 | `simulator` | `services/simulator/Dockerfile` | Профиль `demo`: воспроизведение 5190–5411 м из canonical CSV | — |
-| `dashboard` | `services/dashboard/Dockerfile` | Streamlit: графики «факт vs прогноз», MAE/RMSE/R², качество данных, метрики | 8501 |
+| `dashboard` | `services/dashboard/Dockerfile` (React/Vite → nginx) | Веб-панель DrillingForecast: обзор и KPI, интерактивные графики «факт vs прогноз» (ECharts), качество моделей, аномалии, данные ГТИ, раздел о системе; nginx проксирует `/api`, `/predict`, `/docs` на `predictor` | 8501 |
 
 ## Запуск
 
@@ -85,6 +85,29 @@ curl -s -X POST http://localhost:8000/predict/range -H "Content-Type: applicatio
   -d '{"well_id":"78929GB","from_depth_m":5190,"to_depth_m":5411,"persist":true}'
 ```
 Возвращает `depths_predicted`, `predictions_written`, `duration_ms`, `metrics` (по модели и цели). Повторный вызов идемпотентен (UPSERT по `(well_id, depth_m, model_id, target)`).
+
+### Аналитические эндпоинты панели (`/api/*`)
+
+Веб-панель DrillingForecast (React + TypeScript + ECharts, собирается Vite и раздаётся nginx) обращается к BFF-эндпоинтам сервиса `predictor`:
+
+| Метод | Путь | Назначение |
+|---|---|---|
+| GET | `/api/wells` | Список скважин, число измерений/прогнозов, доступные модели |
+| GET | `/api/overview?well_id=&from_depth=&to_depth=` | KPI, живые метрики по сохранённым прогнозам, исследовательские метрики, модели, топ аномалий |
+| GET | `/api/series?well_id=&target=M&from_depth=&to_depth=` | Ряды «факт vs прогноз» и породы по глубине для графиков |
+| GET | `/api/model-metrics?source=final_test.csv` | Метрики исследовательских экспериментов (MAE, RMSE, R²) |
+| GET | `/api/anomalies?well_id=&model_id=&torque_threshold=0.5&pressure_threshold=3` | Отклонения виртуального датчика, статусы и сводка |
+| GET | `/api/measurements?well_id=&rock=&flag=&search=&page=&page_size=&sort=&order=` | Канонические измерения ГТИ: фильтры, сортировка, пагинация |
+
+Страницы панели: **Обзор** (`/`), **Прогноз и факт** (`/forecast`), **Качество моделей** (`/quality`), **Аномалии** (`/anomalies`), **Данные ГТИ** (`/data`), **О системе** (`/about`). Nginx проксирует `/api/`, `/predict`, `/models`, `/health`, `/docs`, `/openapi.json` на `predictor:8000` и отдаёт SPA по всем остальным маршрутам.
+
+Разработка фронтенда без пересборки контейнера:
+
+```bash
+cd services/dashboard/frontend
+npm install
+npm run dev        # http://localhost:5173, проксирует API на http://localhost:8000
+```
 
 ## Формат сообщений
 

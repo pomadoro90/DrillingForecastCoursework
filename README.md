@@ -11,8 +11,8 @@
 | Путь | Что внутри |
 |---|---|
 | [`coursework/README.md`](coursework/README.md) | описание работы, быстрый старт, ключевые результаты, структура |
-| [`coursework/docs/`](coursework/docs/) | итоговый отчёт (`Курсовая_работа.docx` / `.pdf`, 36 с., 7 рисунков), задание (`Задание_на_КР.docx`), исходники `report.md` / `report.html`, рисунки |
-| [`coursework/integration/`](coursework/integration/) | интеграционный контур: ETL, PostgreSQL, FastAPI-сервис прогнозирования, MQTT, RabbitMQ, Streamlit, Docker Compose, 12 pytest-тестов, скрипты и README |
+| [`coursework/docs/`](coursework/docs/) | итоговый отчёт (`Курсовая_работа.docx` / `.pdf`, 39 с., 9 рисунков), задание (`Задание_на_КР.docx`), исходники `report.md` / `report.html`, рисунки и скриншоты панели |
+| [`coursework/integration/`](coursework/integration/) | интеграционный контур: ETL, PostgreSQL, FastAPI-сервис прогнозирования, MQTT, RabbitMQ, веб-панель на React + ECharts, Docker Compose, 15 pytest-тестов, скрипты и README |
 | [`coursework/models/`](coursework/models/) | обученные ансамбли CNN-P и CNN-M (10 seeds), эталонные чекпоинты, описание происхождения и метрик |
 | [`coursework/data/`](coursework/data/) | исходный `data.xlsx`, результат ETL (canonical CSV/JSON/MD), метрики экспериментов и бенчмарка |
 | [`coursework/diagrams/`](coursework/diagrams/) | исходники диаграмм Mermaid (архитектура, sequence, ER, развёртывание, конвейер модели, профиль интероперабельности) |
@@ -26,7 +26,19 @@
   - P: MAE **1,326 атм**, RMSE 1,766, R² **0,739**;
   - M: MAE **0,224 кН·м**, RMSE 0,302, R² **0,613**;
 - интеграционный контур проверен в Docker Compose: 222 сообщения телеметрии → 222 записи worker → 444 прогноза → 222 события RabbitMQ; панель и API работают;
-- 12 автотестов pytest пройдены; в `DrillingMonitorApi` прогнозы CNN/MT-TCN проверены локально (9 моделей в API, метрики CNN совпадают со статьёй) и переданы в виде готового файла в `monitor_integration/`.
+- 15 автотестов pytest пройдены; в `DrillingMonitorApi` прогнозы CNN/MT-TCN проверены локально (9 моделей в API, метрики CNN совпадают со статьёй) и переданы в виде готового файла в `monitor_integration/`.
+
+## Веб-панель DrillingForecast
+
+Панель на React + TypeScript + ECharts (раздаётся nginx, API проксируется на FastAPI):
+
+| Обзор | Прогноз и факт |
+|---|---|
+| ![Обзор](coursework/docs/figures/07_dashboard.png) | ![Прогноз и факт](coursework/docs/figures/08_forecast.png) |
+| **Качество моделей** | **Аномалии** |
+| ![Качество моделей](coursework/docs/figures/09_quality.png) | ![Аномалии](coursework/docs/figures/10_anomalies.png) |
+
+Страницы: **Обзор** (KPI, интерактивный график «факт vs прогноз», ошибка по глубине, сравнение моделей, литология, последние отклонения), **Прогноз и факт** (dataZoom, таблица с сортировкой, экспорт CSV, расчёт прогноза на произвольной глубине через `/predict`), **Качество моделей** (исследовательские и онлайн-метрики), **Аномалии** (настраиваемые пороги, журнал отклонений), **Данные ГТИ** (фильтры, сортировка, пагинация, экспорт CSV), **О системе** (архитектура, API, состояние сервиса).
 
 ## Быстрый старт
 

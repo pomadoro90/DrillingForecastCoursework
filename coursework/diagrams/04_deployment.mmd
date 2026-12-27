@@ -20,7 +20,7 @@ flowchart LR
       CONC["predictor-consumer<br/>python -m app.consumer"]
       WRKC["worker<br/>MQTT → DB → AMQP"]
       SIMC["simulator<br/>profile: demo"]
-      DASHC["dashboard<br/>Streamlit :8501"]
+      DASHC["dashboard<br/>nginx + React :8501"]
     end
     subgraph VOL["Монтируемые тома (read-only)"]
       D1["../data → /data<br/>raw/data.xlsx, canonical/*.csv,<br/>metrics/*.csv"]

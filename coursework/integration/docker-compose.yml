@@ -150,17 +150,11 @@ services:
     build:
       context: .
       dockerfile: services/dashboard/Dockerfile
-    environment:
-      <<: *db-env
     ports:
-      - "8501:8501"
+      - "8501:80"
     depends_on:
-      postgres:
-        condition: service_healthy
-      etl:
-        condition: service_completed_successfully
       predictor:
-        condition: service_started
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:

@@ -11,7 +11,7 @@
 - обмен данными построен по гибридной схеме: **MQTT** (публикация-подписка) для потока телеметрии, **RabbitMQ/AMQP** для очередей заданий и событий, **REST/JSON** для синхронных запросов;
 - развёрнут полный контур в **Docker Compose** (PostgreSQL, Mosquitto, RabbitMQ, ETL, predictor, consumer, worker, dashboard, simulator);
 - подготовлен обновлённый файл прогнозов для интеграции лучших моделей (**CNN** и **MT-TCN**) в приложение `DrillingMonitorApi` — [`monitor_integration/forecasts.csv`](../monitor_integration/forecasts.csv) (+864 строки, всего 3888 строк по 9 моделям); интеграция проверена локально на копии приложения, сам репозиторий `DrillingMonitorApi` не изменялся;
-- подготовлены отчёт, задание, 7 рисунков и 12 автотестов.
+- подготовлены отчёт, задание, 9 рисунков и 15 автотестов.
 
 ## Структура
 
@@ -48,10 +48,10 @@ coursework/
     │   ├── predictor/             # FastAPI, конструктор признаков, ансамбли, consumer
     │   ├── worker/                # MQTT → валидация → БД → RabbitMQ
     │   ├── simulator/             # эмулятор телеметрии по canonical CSV
-    │   └── dashboard/             # Streamlit-панель мониторинга
+    │   └── dashboard/             # Веб-панель DrillingForecast (React + ECharts)
     ├── scripts/                   # dump_schema, export_champion_forecasts, benchmark_local,
     │                              # build_ensemble_checkpoint
-    ├── tests/                     # 12 pytest-тестов
+    ├── tests/                     # 15 pytest-тестов
     └── README.md                  # инструкция по запуску и API
 ```
 
@@ -92,7 +92,7 @@ docker compose run --rm simulator # демонстрация потока: 5190�
 cd coursework/integration
 pip install -r tests/requirements-dev.txt
 pip install --index-url https://download.pytorch.org/whl/cpu torch
-pytest tests -q                    # 12 тестов: ETL, признаки, инференс, API, worker, consumer
+pytest tests -q                    # 15 тестов: ETL, признаки, инференс, REST API, worker, consumer, BFF /api/*
 python scripts/benchmark_local.py  # замеры задержек и пропускной способности
 ```
 

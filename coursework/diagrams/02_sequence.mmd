@@ -7,7 +7,7 @@ sequenceDiagram
   participant MQ2 as RabbitMQ
   participant CON as Consumer
   participant PRD as Predictor CNN
-  participant DASH as Панель Streamlit
+  participant DASH as Панель DrillingForecast
 
   Note over SIM,DASH: Потоковый сценарий demo
   SIM->>MQ: PUBLISH drilling/78929GB/telemetry<br/>{depth_m=5266, pressure_atm, torque_knm, ...}, QoS 1

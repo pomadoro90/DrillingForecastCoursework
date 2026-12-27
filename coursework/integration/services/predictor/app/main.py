@@ -25,6 +25,7 @@ from common.db import make_engine, ping
 from common.models import Base, Measurement, Well
 from common.settings import Settings, get_settings
 
+from .analytics import router as analytics_router
 from .features import InsufficientHistoryError
 from .model import ModelRegistry
 from .repository import Repository
@@ -163,6 +164,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                 req.model_ids, req.request_id, req.persist)
         res["metrics"] = [MetricsItem(**m) for m in res["metrics"]]
         return RangeResponse(**res)
+
+    app.include_router(analytics_router)
 
     # Make TestClient startup fast/consistent even without async context managers in callers
     return app
