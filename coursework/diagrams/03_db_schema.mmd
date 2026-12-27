@@ -1,0 +1,109 @@
+---
+title: Каноническая модель данных (PostgreSQL)
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Segoe UI, Arial, sans-serif"
+    fontSize: "13px"
+    primaryColor: "#eef4fb"
+    primaryBorderColor: "#2f5d8a"
+    lineColor: "#4a4a4a"
+---
+erDiagram
+  WELLS ||--o{ MEASUREMENTS : "имеет (well_id)"
+  WELLS ||--o{ LITHOLOGY_INTERVALS : "имеет (well_id)"
+  WELLS ||--o{ PREDICTIONS : "имеет (well_id)"
+  MODEL_REGISTRY ||--o{ PREDICTIONS : "model_id"
+
+  WELLS {
+    string well_id PK "78929GB"
+    string name "78929ГБ (2СТ)"
+    string field "Приобское"
+    string cluster "618"
+    string customer "РН-Юганскнефтегаз"
+    float depth_from_m "3438"
+    float depth_to_m "5411"
+    string source "data.xlsx"
+  }
+  LITHOLOGY_INTERVALS {
+    int id PK
+    string well_id FK
+    float depth_from_m
+    float depth_to_m
+    float argillite_pct "NULL в 68% интервалов"
+    float siltstone_pct
+    float sandstone_pct
+    string dominant_rock "из текста описания"
+    text description
+  }
+  MEASUREMENTS {
+    string well_id PK,FK
+    float depth_m PK "шаг 1 м"
+    float pressure_atm "P, цель"
+    float torque_knm "M, цель"
+    float rop_mh
+    float dmk_min_m
+    float mud_density_in_g_cm3
+    float mud_density_out_g_cm3
+    float temp_in_c
+    float temp_out_c
+    float methane_pct "C1"
+    float ethane_pct "C2"
+    float propane_pct "C3"
+    float butane_pct "C4"
+    float pentane_pct "C5"
+    float sum_hc_pct
+    float gas_total_pct
+    float argillite_pct "присоединено по глубине"
+    float siltstone_pct
+    float sandstone_pct
+    string dominant_rock
+    string quality_flag "ok / note / stream"
+    string source
+  }
+  MODEL_REGISTRY {
+    string model_id PK "with_lags_CNN-P"
+    string display_name "CNN-P"
+    string task "P | M | PM"
+    string architecture "CNN | TCN"
+    string scenario "with_lags | no_lags"
+    string artifact "*.pt"
+    string version
+    json extra "features, window, ensemble"
+    bool is_active
+  }
+  PREDICTIONS {
+    int id PK
+    string well_id FK
+    float depth_m
+    string model_id FK
+    string target "P | M"
+    float predicted_value
+    string unit "atm | kN*m"
+    int horizon_m "1"
+    float latency_ms
+    string request_id
+    timestamp created_at
+  }
+  MODEL_METRICS {
+    int id PK
+    string model "CNN-P | CNN-M | MT-TCN | ..."
+    string target "P | M"
+    string scenario "with_lags | no_lags"
+    string split "val | test"
+    float r2
+    float mae
+    float rmse
+    string stage "tuned_confirm | reference"
+    string source "final_test.csv | ..."
+  }
+  ETL_RUNS {
+    int id PK
+    timestamp started_at
+    timestamp finished_at
+    string status "ok"
+    int rows_measurements "1974"
+    int rows_lithology "397"
+    int rows_metrics "82"
+    json details "quality report"
+  }

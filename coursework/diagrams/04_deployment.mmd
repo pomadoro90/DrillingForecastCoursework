@@ -1,0 +1,48 @@
+---
+title: Развёртывание контура в Docker Compose
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Segoe UI, Arial, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#eef4fb"
+    primaryBorderColor: "#2f5d8a"
+    lineColor: "#4a4a4a"
+---
+flowchart LR
+  subgraph HOST["Хост с Docker Engine / Docker Desktop"]
+    subgraph NET["Сеть drilling-forecast (bridge)"]
+      PG[("postgres<br/>postgres:16-alpine<br/>:5432<br/>volume pgdata")]
+      MQ["mosquitto<br/>eclipse-mosquitto:2<br/>:1883"]
+      RQ["rabbitmq<br/>rabbitmq:3.13-management<br/>:5672, :15672"]
+      ETLC["etl<br/>(one-shot)<br/>python:3.12-slim"]
+      PRC["predictor<br/>FastAPI :8000"]
+      CONC["predictor-consumer<br/>python -m app.consumer"]
+      WRKC["worker<br/>MQTT → DB → AMQP"]
+      SIMC["simulator<br/>profile: demo"]
+      DASHC["dashboard<br/>Streamlit :8501"]
+    end
+    subgraph VOL["Монтируемые тома (read-only)"]
+      D1["../data → /data<br/>raw/data.xlsx, canonical/*.csv,<br/>metrics/*.csv"]
+      D2["../models → /models<br/>with_lags_CNN-P.pt<br/>with_lags_CNN-M.pt"]
+      D3["db/schema.sql →<br/>/docker-entrypoint-initdb.d/"]
+    end
+  end
+  USER["Браузер пользователя"] -->|"http://localhost:8501"| DASHC
+  APIUSER["Внешние системы"] -->|"http://localhost:8000/docs"| PRC
+  RQMON["RabbitMQ Management UI"] -.->|"http://localhost:15672"| RQ
+  ETLC -->|"SQL"| PG
+  ETLC --> D1
+  WRKC --> PG
+  WRKC --> RQ
+  WRKC --> MQ
+  CONC --> RQ
+  CONC --> PG
+  CONC --> D2
+  PRC --> PG
+  PRC --> D2
+  SIMC --> MQ
+  SIMC --> D1
+  DASHC --> PG
+  DASHC --> PRC
+  PG --> D3

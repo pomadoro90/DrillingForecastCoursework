@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local environment / databases / logs
+.env
+*.db
+*.db-shm
+*.db-wal
+*.log

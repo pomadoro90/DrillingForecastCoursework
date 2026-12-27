@@ -1,0 +1,28 @@
+---
+title: "Конвейер компьютерной модели: от исходных данных до ансамбля и мониторинга"
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Segoe UI, Arial, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#eef4fb"
+    primaryBorderColor: "#2f5d8a"
+    lineColor: "#4a4a4a"
+---
+flowchart LR
+  A["data.xlsx<br/>Табл.1 ГТИ, 1 м<br/>1974 точки"] --> C["ETL и каноническая схема<br/>PostgreSQL: measurements,<br/>lithology_intervals"]
+  B["Табл.2 Шлам, ~5 м<br/>397 интервалов, текст"] --> C
+  C --> D["Признаки (data_prep)<br/>лаги P/M 1–3 м, rolling 3/5 м,<br/>one-hot породы, z-score по train"]
+  D --> E["Блочное разбиение по глубине<br/>train 3438–4900 (1462)<br/>val 4900–5150 (250)<br/>test 5150–5411 (262), оценка с 5190"]
+  D --> F1["CNN-P / CNN-M<br/>window 6, 64 фильтра,<br/>1 слой, kernel 5"]
+  D --> F2["TCN, MT-CNN, MT-TCN<br/>XGBoost, SVR"]
+  D --> F3["Baselines: Naive,<br/>Linear, Ridge, RF, GB, MLP"]
+  E --> F1
+  E --> F2
+  E --> F3
+  F1 --> G["Выбор только по val:<br/>611 конфигураций, 1993 обучения,<br/>screen 3 seeds → confirm 10 seeds"]
+  F2 --> G
+  F3 --> G
+  G --> H["Однократная оценка на test<br/>MAE, RMSE, R², ΔR²,<br/>Диболд–Мариано + Холм"]
+  H --> I["Ансамбль 10 seeds:<br/>CNN-P (P) и CNN-M (M)<br/>*.pt → model_registry"]
+  I --> J["Интеграция:<br/>FastAPI / RabbitMQ /<br/>DrillingMonitorApi / панель"]

@@ -1,0 +1,65 @@
+---
+title: Интегрированная архитектура прогнозирования режимных параметров бурения
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Segoe UI, Arial, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#eef4fb"
+    primaryBorderColor: "#2f5d8a"
+    lineColor: "#4a4a4a"
+---
+flowchart LR
+  subgraph L01["Уровень 0–1 (ISA-95): полевые устройства и ПЛК"]
+    direction TB
+    S["Датчики ГТИ:<br/>P, M, ROP, ДМК,<br/>плотность, температура, газ"]
+    PLC["ПЛК / буровая установка"]
+    S -.-> PLC
+  end
+
+  subgraph L2["Уровень 2: SCADA / станция ГТИ"]
+    direction TB
+    SCADA["SCADA / станция ГТИ"]
+    EMU["Эмулятор скважины<br/>simulator.py"]
+  end
+
+  subgraph L3["Уровень 3: интеграционный контур (Docker Compose)"]
+    direction TB
+    MQTT["MQTT-брокер<br/>Mosquitto :1883"]
+    W["worker.py<br/>валидация → UPSERT →<br/>запрос прогноза"]
+    DB[("PostgreSQL 16<br/>канонические таблицы")]
+    RMQ["RabbitMQ<br/>predict.requests<br/>predict.results"]
+    CONS["predictor-consumer<br/>очередь → расчёт"]
+    PRED["predictor<br/>FastAPI :8000<br/>CNN-ансамбли (10 seeds)"]
+  end
+
+  subgraph L4["Уровень 4: мониторинг и принятие решений"]
+    direction TB
+    DASH["Streamlit-панель<br/>:8501"]
+    MON["DrillingMonitorApi<br/>ASP.NET Core + Angular"]
+    ENG["Инженер-технолог,<br/>геолог, аналитик"]
+  end
+
+  OFF["Исследовательский архив:<br/>data.xlsx (2 листа), модели .pt,<br/>метрики экспериментов"]
+  ETL["etl.py<br/>Extract → Validate →<br/>Transform → Load"]
+
+  OFF --> ETL
+  ETL -->|"SQL UPSERT<br/>1974 точки, 397 интервалов"| DB
+  OFF -->|"артефакты моделей"| PRED
+  PLC -.-> SCADA
+  SCADA -.->|"MQTT / OPC UA (проект)"| MQTT
+  EMU -->|"MQTT JSON, QoS 1"| MQTT
+  MQTT -->|"drilling/78929GB/telemetry"| W
+  W -->|"SQL UPSERT"| DB
+  W -->|"AMQP 0-9-1"| RMQ
+  RMQ --> CONS
+  CONS -->|"окно 6 м, z-score"| DB
+  CONS --> PRED
+  PRED -->|"predictions UPSERT"| DB
+  PRED -.->|"REST /predict, /predict/range"| DASH
+  PRED -.->|"REST API"| MON
+  DB -->|"SQL / чтение"| DASH
+  DB -->|"SQL / чтение"| MON
+  RMQ -.->|"predict.results"| DASH
+  DASH --> ENG
+  MON --> ENG

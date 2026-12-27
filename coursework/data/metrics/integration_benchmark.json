@@ -1,0 +1,84 @@
+{
+  "measured_at": "2026-12-27T21:39:47.707453+00:00",
+  "environment": {
+    "os": "nt",
+    "python": "3.12.16",
+    "platform": "win32",
+    "device": "cpu",
+    "database": "sqlite (local benchmark)"
+  },
+  "etl": {
+    "duration_s": 12.31,
+    "rows_measurements": 1974,
+    "rows_lithology": 397,
+    "rows_metrics": 82
+  },
+  "single_point": {
+    "repeats_per_depth": 20,
+    "probe_depths": [
+      5190.0,
+      5220.0,
+      5266.0,
+      5300.0,
+      5365.0,
+      5400.0,
+      5411.0
+    ],
+    "calls": 140,
+    "mean_ms": 11.33,
+    "median_ms": 11.14,
+    "p95_ms": 14.29,
+    "max_ms": 15.51,
+    "throughput_points_per_s_single_worker": 88.3,
+    "note": "2 models (CNN-P for P, CNN-M for M), full feature building from SQLite history"
+  },
+  "batch_test_interval": {
+    "depths": 222,
+    "predictions": 444,
+    "duration_s": 2.53,
+    "throughput_predictions_per_s": 175.6,
+    "duration_ms_reported": 2527.62,
+    "metrics": [
+      {
+        "model_id": "with_lags_CNN-M",
+        "target": "M",
+        "n": 222,
+        "mae": 0.224,
+        "rmse": 0.3021,
+        "r2": 0.6126
+      },
+      {
+        "model_id": "with_lags_CNN-P",
+        "target": "P",
+        "n": 222,
+        "mae": 1.3256,
+        "rmse": 1.7656,
+        "r2": 0.7394
+      }
+    ]
+  },
+  "models": [
+    {
+      "model_id": "with_lags_CNN-M",
+      "targets": [
+        "M"
+      ],
+      "window": 6,
+      "n_features": 18,
+      "n_params": 6081,
+      "n_models": 10,
+      "artifact_size_kb": 275.3
+    },
+    {
+      "model_id": "with_lags_CNN-P",
+      "targets": [
+        "P"
+      ],
+      "window": 6,
+      "n_features": 15,
+      "n_params": 5121,
+      "n_models": 10,
+      "artifact_size_kb": 237.6
+    }
+  ]
+}

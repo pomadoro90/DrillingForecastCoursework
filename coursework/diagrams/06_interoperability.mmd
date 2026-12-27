@@ -1,0 +1,32 @@
+---
+title: Профиль интероперабельности интегрированной модели
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Segoe UI, Arial, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#eef4fb"
+    primaryBorderColor: "#2f5d8a"
+    lineColor: "#4a4a4a"
+---
+flowchart LR
+  subgraph ORG["Организационный уровень"]
+    direction TB
+    O1["Роли и доступ:<br/>JWT, роли admin / user / сервис"]
+    O2["Регламенты:<br/>SLA, порядок версионирования<br/>и замены моделей"]
+    O3["Ответственность:<br/>владелец данных ГТИ,<br/>владелец модели, аналитик"]
+  end
+  subgraph SEM["Семантический уровень"]
+    direction TB
+    S1["Канонический словарь тегов:<br/>pressure_atm, torque_knm,<br/>rop_mh, dmk_min_m, methane_pct ..."]
+    S2["Единицы и шкалы:<br/>атм, кН·м, м/ч, %, °C;<br/>пропуск = NULL + индикатор"]
+    S3["Схемы и стандарты:<br/>JSON Schema, WITSML (перспектива),<br/>B2MML / ISA-95, справочник пород"]
+  end
+  subgraph TECH["Технический уровень"]
+    direction TB
+    T1["Транспорт и обмен:<br/>MQTT 3.1.1/5 (QoS 1),<br/>AMQP 0-9-1, HTTP/1.1 REST/JSON"]
+    T2["Хранение и доступ:<br/>PostgreSQL 16, SQL,<br/>SQLAlchemy, psycopg 3"]
+    T3["Сервисы и развёртывание:<br/>FastAPI / OpenAPI 3,<br/>Docker Compose, GitHub"]
+  end
+  ORG --> SEM --> TECH
+  TECH -.->|"реализация в прототипе"| R["Интегрированная компьютерная модель<br/>прогнозирования P и M"]

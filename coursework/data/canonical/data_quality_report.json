@@ -1,0 +1,59 @@
+{
+  "source_rows_log": 1974,
+  "rows_after_dropna_depth": 1974,
+  "rows_canonical": 1974,
+  "depth_from_m": 3438.0,
+  "depth_to_m": 5411.0,
+  "depth_step_m": 1,
+  "depth_duplicates": 0,
+  "depth_gaps": [],
+  "lithology_intervals": 397,
+  "lithology_missing_argillite_pct": 68.01007556675063,
+  "measurements_missing_argillite_pct": 67.62917933130699,
+  "missing_by_column": {
+    "well_id": 0,
+    "depth_m": 0,
+    "pressure_atm": 0,
+    "torque_knm": 0,
+    "rop_mh": 0,
+    "dmk_min_m": 0,
+    "mud_density_in_g_cm3": 0,
+    "mud_density_out_g_cm3": 0,
+    "temp_in_c": 0,
+    "temp_out_c": 0,
+    "methane_pct": 0,
+    "ethane_pct": 0,
+    "propane_pct": 0,
+    "butane_pct": 0,
+    "pentane_pct": 0,
+    "sum_hc_pct": 0,
+    "gas_total_pct": 0,
+    "argillite_pct": 1335,
+    "siltstone_pct": 0,
+    "sandstone_pct": 0,
+    "dominant_rock": 0,
+    "quality_flag": 0,
+    "source": 0
+  },
+  "non_null_notes": 56,
+  "dominant_rock_counts": {
+    "Песчаник": 1402,
+    "Алевролит": 572
+  },
+  "targets": {
+    "pressure_atm": {
+      "min": 217.233,
+      "max": 273.29,
+      "mean": 260.39
+    },
+    "torque_knm": {
+      "min": 1.31606,
+      "max": 26.1179,
+      "mean": 21.183
+    }
+  },
+  "constant_columns": [
+    "well_id",
+    "source"
+  ]
+}

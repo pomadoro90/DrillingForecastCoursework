@@ -1,0 +1,31 @@
+sequenceDiagram
+  autonumber
+  participant SIM as Эмулятор скважины
+  participant MQ as MQTT Mosquitto
+  participant WRK as worker.py
+  participant DB as PostgreSQL
+  participant MQ2 as RabbitMQ
+  participant CON as Consumer
+  participant PRD as Predictor CNN
+  participant DASH as Панель Streamlit
+
+  Note over SIM,DASH: Потоковый сценарий demo
+  SIM->>MQ: PUBLISH drilling/78929GB/telemetry<br/>{depth_m=5266, pressure_atm, torque_knm, ...}, QoS 1
+  MQ->>WRK: deliver message
+  WRK->>WRK: Pydantic-валидация<br/>единицы, диапазоны, шаг 1 м
+  WRK->>DB: UPSERT measurements (well_id, depth_m)
+  WRK->>MQ2: publish predict.requests<br/>{well_id, depth_m, request_id}
+  MQ2->>CON: deliver request
+  CON->>DB: SELECT history 5150..5266
+  CON->>PRD: build_window(features, window=6)<br/>+ ансамбль 10 сетей
+  PRD-->>CON: P = 267.3 атм, M = 20.8 кН·м
+  CON->>DB: UPSERT predictions (idempotent)
+  CON->>MQ2: publish predict.results
+  MQ2-->>DASH: событие прогноза
+  DASH->>DB: SELECT факт + прогноз, MAE/R²
+  DASH-->>DASH: график «факт vs прогноз», статус отклонения
+
+  Note over DASH,PRD: Синхронный запрос по требованию
+  DASH->>PRD: POST /predict/range {from_depth_m, to_depth_m}
+  PRD->>DB: чтение истории и запись прогнозов
+  PRD-->>DASH: прогнозы + MAE, RMSE, R²

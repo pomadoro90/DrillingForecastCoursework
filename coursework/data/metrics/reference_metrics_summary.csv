@@ -1,0 +1,65 @@
+﻿scenario,target,split,model,R2_mean,R2_std,MAE_mean,MAE_std,RMSE_mean,RMSE_std
+no_lags,M,test,CNN-M,-0.631,0.806,0.497,0.169,0.597,0.163
+no_lags,M,test,GradientBoosting,-2.275,,0.798,,0.871,
+no_lags,M,test,LinearRegression,-3.153,,0.904,,0.98,
+no_lags,M,test,MLP,-1.252,,0.565,,0.722,
+no_lags,M,test,MT-CNN,0.026,0.453,0.365,0.111,0.466,0.099
+no_lags,M,test,Naive Y(t-1),-0.119,,0.316,,0.509,
+no_lags,M,test,RandomForest,-2.55,,0.846,,0.906,
+no_lags,M,test,Ridge,-2.973,,0.884,,0.959,
+no_lags,M,val,CNN-M,-0.747,0.169,0.706,0.047,0.902,0.044
+no_lags,M,val,GradientBoosting,-1.393,,0.9,,1.057,
+no_lags,M,val,LinearRegression,-1.157,,0.856,,1.003,
+no_lags,M,val,MLP,-0.039,,0.545,,0.696,
+no_lags,M,val,MT-CNN,-0.713,0.271,0.687,0.063,0.892,0.069
+no_lags,M,val,Naive Y(t-1),0.267,,0.339,,0.585,
+no_lags,M,val,RandomForest,-1.842,,0.974,,1.151,
+no_lags,M,val,Ridge,-1.107,,0.844,,0.991,
+no_lags,P,test,CNN-P,-0.549,0.552,3.628,0.714,4.184,0.73
+no_lags,P,test,GradientBoosting,-2.474,,5.61,,6.34,
+no_lags,P,test,LinearRegression,-2.092,,5.006,,5.981,
+no_lags,P,test,MLP,-1.274,,4.44,,5.129,
+no_lags,P,test,MT-CNN,-0.469,0.243,3.604,0.344,4.113,0.329
+no_lags,P,test,Naive Y(t-1),0.576,,1.638,,2.215,
+no_lags,P,test,RandomForest,-0.909,,4.145,,4.7,
+no_lags,P,test,Ridge,-2.042,,4.942,,5.933,
+no_lags,P,val,CNN-P,-0.063,0.052,6.126,0.291,7.817,0.192
+no_lags,P,val,GradientBoosting,-0.072,,6.983,,7.851,
+no_lags,P,val,LinearRegression,-0.63,,6.894,,9.68,
+no_lags,P,val,MLP,0.008,,6.223,,7.552,
+no_lags,P,val,MT-CNN,-0.083,0.058,6.174,0.192,7.89,0.21
+no_lags,P,val,Naive Y(t-1),0.923,,1.391,,2.098,
+no_lags,P,val,RandomForest,-0.015,,6.486,,7.638,
+no_lags,P,val,Ridge,-0.625,,6.828,,9.667,
+with_lags,M,test,CNN-M,-0.274,0.343,0.467,0.073,0.539,0.071
+with_lags,M,test,GradientBoosting,0.073,,0.386,,0.463,
+with_lags,M,test,LinearRegression,0.28,,0.318,,0.408,
+with_lags,M,test,MLP,-0.043,,0.398,,0.491,
+with_lags,M,test,MT-CNN,0.019,0.343,0.387,0.082,0.471,0.082
+with_lags,M,test,Naive Y(t-1),-0.119,,0.316,,0.509,
+with_lags,M,test,RandomForest,-0.111,,0.437,,0.507,
+with_lags,M,test,Ridge,0.289,,0.315,,0.405,
+with_lags,M,val,CNN-M,0.133,0.116,0.509,0.037,0.635,0.042
+with_lags,M,val,GradientBoosting,-0.378,,0.579,,0.802,
+with_lags,M,val,LinearRegression,0.556,,0.347,,0.455,
+with_lags,M,val,MLP,0.242,,0.484,,0.595,
+with_lags,M,val,MT-CNN,0.232,0.069,0.459,0.036,0.598,0.027
+with_lags,M,val,Naive Y(t-1),0.267,,0.339,,0.585,
+with_lags,M,val,RandomForest,-0.076,,0.553,,0.708,
+with_lags,M,val,Ridge,0.562,,0.344,,0.452,
+with_lags,P,test,CNN-P,0.529,0.041,1.835,0.098,2.333,0.101
+with_lags,P,test,GradientBoosting,0.453,,1.911,,2.516,
+with_lags,P,test,LinearRegression,0.665,,1.466,,1.968,
+with_lags,P,test,MLP,0.325,,2.292,,2.795,
+with_lags,P,test,MT-CNN,0.566,0.073,1.773,0.182,2.235,0.186
+with_lags,P,test,Naive Y(t-1),0.576,,1.638,,2.215,
+with_lags,P,test,RandomForest,0.63,,1.569,,2.07,
+with_lags,P,test,Ridge,0.67,,1.457,,1.955,
+with_lags,P,val,CNN-P,0.839,0.026,2.213,0.152,3.031,0.241
+with_lags,P,val,GradientBoosting,0.868,,2.106,,2.759,
+with_lags,P,val,LinearRegression,0.922,,1.407,,2.114,
+with_lags,P,val,MLP,0.771,,2.703,,3.63,
+with_lags,P,val,MT-CNN,0.853,0.019,2.108,0.178,2.905,0.179
+with_lags,P,val,Naive Y(t-1),0.923,,1.391,,2.098,
+with_lags,P,val,RandomForest,0.905,,1.609,,2.333,
+with_lags,P,val,Ridge,0.921,,1.421,,2.125,

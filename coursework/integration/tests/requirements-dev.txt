@@ -1,0 +1,6 @@
+-r ../services/etl/requirements.txt
+-r ../services/predictor/requirements.txt
+-r ../services/worker/requirements.txt
+-r ../services/simulator/requirements.txt
+pytest>=8.0
+httpx>=0.27
