@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0b1626; font-family: "Segoe UI", system-ui, sans-serif; color: #fff; }
+  body {
+    background:
+      radial-gradient(720px 520px at 86% 55%, rgba(47,111,237,.30), transparent 65%),
+      linear-gradient(160deg, #0c1a2e 0%, #0a1423 100%);
+    position: relative;
+  }
+  .grid { position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px);
+    background-size: 56px 56px; }
+  .glow { position: absolute; border-radius: 50%; background: #123058; }
+  .g1 { width: 720px; height: 720px; right: -140px; bottom: -240px; opacity: .75; }
+  .profile { position: absolute; right: -30px; bottom: 40px; width: 900px; opacity: .9; }
+  .brand { position: absolute; left: 72px; top: 54px; display: flex; align-items: center; gap: 16px; }
+  .brand .bar { width: 10px; height: 46px; border-radius: 6px; background: #f97316; }
+  .brand b { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+  .brand b span { color: #60a5fa; }
+  .content { position: absolute; left: 72px; top: 190px; width: 1050px; animation: rise .9s ease both; }
+  .eyebrow { font-size: 16px; font-weight: 700; letter-spacing: .13em; color: #93c5fd; text-transform: uppercase; }
+  h1 { margin: 22px 0 0; font-size: 82px; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
+  .sub { font-size: 27px; color: #cbd5e1; margin-top: 20px; }
+  .metrics { display: flex; gap: 18px; margin-top: 46px; }
+  .metric { min-width: 196px; padding: 20px 24px; border-radius: 22px; background: rgba(255,255,255,.055); border: 1px solid rgba(148,163,184,.2); }
+  .metric b { display: block; font-size: 40px; font-weight: 800; letter-spacing: -.03em; }
+  .metric span { display: block; font-size: 16px; color: #9fb1c8; margin-top: 4px; }
+  .metric.o b { color: #fb923c; }
+  .metric.b b { color: #60a5fa; }
+  .repo { display: inline-flex; align-items: center; gap: 12px; margin-top: 42px; font-family: Consolas, monospace; font-size: 22px; color: #dbeafe; padding: 15px 22px; border-radius: 14px; background: rgba(47,111,237,.18); border: 1px solid rgba(96,165,250,.35); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #f97316; }
+  .foot { position: absolute; left: 72px; bottom: 48px; font-size: 16px; color: #7f93ad; }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow g1"></div>
+  <img class="profile" src="../assets/cover_profile.png" alt="" />
+  <div class="brand"><div class="bar"></div><div><b>Drilling<span>Forecast</span></b></div></div>
+  <div class="content">
+    <div class="eyebrow">Демонстрация завершена</div>
+    <h1>Спасибо за внимание</h1>
+    <div class="sub">Интегрированная компьютерная модель прогнозирования режимных параметров бурения</div>
+    <div class="metrics">
+      <div class="metric o"><b>0,613</b><span>R² момента M · CNN</span></div>
+      <div class="metric b"><b>0,739</b><span>R² давления P · CNN</span></div>
+      <div class="metric"><b>444</b><span>прогноза в потоковом сценарии</span></div>
+      <div class="metric"><b>9</b><span>сервисов Docker Compose</span></div>
+    </div>
+    <div class="repo"><span class="dot"></span> github.com/pomadoro90/DrillingForecastCoursework</div>
+  </div>
+  <div class="foot">Курсовая работа · Проектирование АСУ. Интегрированные системы · 2026</div>
+</body>
+</html>

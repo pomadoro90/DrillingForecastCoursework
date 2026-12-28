@@ -31,7 +31,14 @@ coursework/
 │   ├── Речь_к_выступлению.md      # речь, тайминг, ответы на вопросы
 │   ├── build_presentation.py      # сборка PPTX (python-pptx)
 │   ├── build_assets.py            # графики для слайдов
-│   └── assets/                    # диаграммы и скриншоты панели
+│   ├── assets/                    # диаграммы и скриншоты панели
+│   └── demo/
+│       ├── DrillingForecast_demo.mp4  # демо-видео функционала (2:15, 1080p, озвучка)
+│       ├── demo_poster.jpg            # постер видео
+│       ├── demo_scenes.py             # сценарий и озвучка сцен
+│       ├── record_demo.js             # запись экрана через CDP
+│       ├── assemble_demo.py           # сборка MP4 (H.264 + AAC)
+│       └── intro.html, final.html     # заставка и финальный слайд
 ├── diagrams/                      # исходники Mermaid (*.mmd)
 ├── data/
 │   ├── raw/data.xlsx              # исходные данные (скважина 78929ГБ, 3438–5411 м)

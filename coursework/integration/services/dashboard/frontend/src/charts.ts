@@ -171,7 +171,7 @@ export function residualOption(depths: number[], actual: (number | null)[], pred
       markLine: {
         silent: true, symbol: 'none',
         lineStyle: { color: '#ef4444', type: 'dashed', width: 1 },
-        label: { formatter: `порог ${badThreshold}`, color: '#ef4444', fontSize: 10, position: 'insideEndTop' },
+        label: { formatter: `порог ${String(badThreshold).replace('.', ',')}`, color: '#ef4444', fontSize: 10, position: 'insideEndTop' },
         data: [{ yAxis: badThreshold }, { yAxis: -badThreshold }],
       },
     }],
@@ -292,7 +292,7 @@ export function anomalyBarOption(items: { depth_m: number; torque_abs_error: num
       markLine: {
         silent: true, symbol: 'none',
         lineStyle: { color: '#ef4444', type: 'dashed', width: 1.2 },
-        label: { formatter: `порог ${threshold}`, color: '#ef4444', fontSize: 10, position: 'insideEndTop' },
+        label: { formatter: `порог ${String(threshold).replace('.', ',')}`, color: '#ef4444', fontSize: 10, position: 'insideEndTop' },
         data: [{ yAxis: threshold }],
       },
     }],

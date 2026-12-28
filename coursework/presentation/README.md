@@ -10,6 +10,35 @@
 | `build_presentation.py` | скрипт сборки PPTX (python-pptx): вся вёрстка, цвета, отступы и заметки |
 | `build_assets.py` | генерация графиков для слайдов из `final_test.csv` и данных скважины |
 | `assets/` | графики (`chart_mae_m.png`, `chart_mae_p.png`, `cover_profile.png`), скриншоты панели (`screen_*.png`) и их версии со скруглёнными углами |
+| `demo/DrillingForecast_demo.mp4` | демонстрационное видео функционала: 2:15, 1920×1080, 30 fps, H.264 + AAC, с русской озвучкой и подписями |
+| `demo/demo_poster.jpg` | постер видео |
+| `demo/` (скрипты) | `demo_scenes.py` (сценарий и озвучка), `record_demo.js` (запись экрана через CDP), `assemble_demo.py` (сборка MP4), `intro.html`, `final.html` |
+
+## Демо-видео
+
+`demo/DrillingForecast_demo.mp4` — запись реального интерфейса DrillingForecast в 1920×1080 с озвучкой (нейроголос `ru-RU-SvetlanaNeural`) и подписями-шагами:
+
+| Время | Сцена |
+|---|---|
+| 0:00 | Заставка DrillingForecast |
+| 0:08 | Обзор: KPI, переключение M/P, интерактивный график с tooltip, ошибка по глубине, сравнение моделей |
+| 0:28 | Прогноз и факт: график, таблица, расчёт прогноза на глубине 5 300 м через `/predict` |
+| 0:51 | Качество моделей: рейтинг MAE, переключение на давление, онлайн-метрики |
+| 1:10 | Аномалии: изменение порога |ΔM| с 0,5 на 0,3 и пересчёт статистики |
+| 1:31 | Данные ГТИ: поиск «Песчаник», сортировка по моменту |
+| 1:48 | О системе: архитектура, конвейер, API и состояние сервисов |
+| 2:07 | Финальная заставка с метриками и ссылкой на репозиторий |
+
+Пересборка видео:
+
+```bash
+python coursework/presentation/demo/demo_scenes.py     # озвучка сцен (edge-tts + imageio-ffmpeg)
+# запустить приложение: API на :8000 и фронтенд на :8501 (Vite dev или Docker Compose)
+node coursework/presentation/demo/record_demo.js       # запись кадров через Chrome DevTools Protocol
+python coursework/presentation/demo/assemble_demo.py   # MP4: H.264 + AAC
+```
+
+Для `record_demo.js` нужен `puppeteer-core` и Chrome; путь к `puppeteer-core` можно задать переменной `PUPPETEER_CORE`.
 
 ## Дизайн
 

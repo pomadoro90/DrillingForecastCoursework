@@ -18,6 +18,8 @@ export default function AnomaliesPage() {
   const [modelId, setModelId] = useState('with_lags_CNN-M');
   const [torqueT, setTorqueT] = useState(0.5);
   const [pressureT, setPressureT] = useState(3.0);
+  const [torqueText, setTorqueText] = useState('0.5');
+  const [pressureText, setPressureText] = useState('3');
   const [onlyAlerts, setOnlyAlerts] = useState(true);
   const [page, setPage] = useState(1);
   const [data, setData] = useState<AnomaliesResponse | null>(null);
@@ -98,13 +100,25 @@ export default function AnomaliesPage() {
           </div>
           <div className="control-group">
             <label className="control-label">Порог |ΔM|, кН·м</label>
-            <input className="input input-threshold" type="number" step={0.1} min={0.1} max={5} value={torqueT}
-                   onChange={e => setTorqueT(Math.max(0.05, Number(e.target.value) || 0.5))} />
+            <input className="input input-threshold" type="number" step={0.1} min={0.1} max={5} value={torqueText}
+                   onChange={e => {
+                     const raw = e.target.value.replace(',', '.');
+                     setTorqueText(raw);
+                     const n = Number(raw);
+                     if (Number.isFinite(n) && n > 0) setTorqueT(n);
+                   }}
+                   onBlur={() => setTorqueText(String(torqueT))} />
           </div>
           <div className="control-group">
             <label className="control-label">Порог |ΔP|, атм</label>
-            <input className="input input-threshold" type="number" step={0.5} min={0.5} max={30} value={pressureT}
-                   onChange={e => setPressureT(Math.max(0.1, Number(e.target.value) || 3))} />
+            <input className="input input-threshold" type="number" step={0.5} min={0.5} max={30} value={pressureText}
+                   onChange={e => {
+                     const raw = e.target.value.replace(',', '.');
+                     setPressureText(raw);
+                     const n = Number(raw);
+                     if (Number.isFinite(n) && n > 0) setPressureT(n);
+                   }}
+                   onBlur={() => setPressureText(String(pressureT))} />
           </div>
           <label className="check-label anomaly-check">
             <input type="checkbox" checked={onlyAlerts} onChange={e => { setOnlyAlerts(e.target.checked); setPage(1); }} />

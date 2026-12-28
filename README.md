@@ -14,6 +14,7 @@
 | [`coursework/docs/`](coursework/docs/) | итоговый отчёт (`Курсовая_работа.docx` / `.pdf`, 39 с., 9 рисунков), задание (`Задание_на_КР.docx`), исходники `report.md` / `report.html`, рисунки и скриншоты панели |
 | [`coursework/integration/`](coursework/integration/) | интеграционный контур: ETL, PostgreSQL, FastAPI-сервис прогнозирования, MQTT, RabbitMQ, веб-панель на React + ECharts, Docker Compose, 15 pytest-тестов, скрипты и README |
 | [`coursework/presentation/`](coursework/presentation/) | презентация к семинару `Презентация_к_защите.pptx` / `.pdf` (15 слайдов, 16:9, заметки докладчика), речь и тайминг, скрипты сборки |
+| [`coursework/presentation/demo/`](coursework/presentation/demo/) | **демо-видео** `DrillingForecast_demo.mp4` (2:15, 1080p, озвучка и подписи), постер и скрипты записи |
 | [`coursework/models/`](coursework/models/) | обученные ансамбли CNN-P и CNN-M (10 seeds), эталонные чекпоинты, описание происхождения и метрик |
 | [`coursework/data/`](coursework/data/) | исходный `data.xlsx`, результат ETL (canonical CSV/JSON/MD), метрики экспериментов и бенчмарка |
 | [`coursework/diagrams/`](coursework/diagrams/) | исходники диаграмм Mermaid (архитектура, sequence, ER, развёртывание, конвейер модели, профиль интероперабельности) |
