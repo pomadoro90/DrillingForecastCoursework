@@ -11,7 +11,7 @@
 | Путь | Что внутри |
 |---|---|
 | [`coursework/README.md`](coursework/README.md) | описание работы, быстрый старт, ключевые результаты, структура |
-| [`coursework/docs/`](coursework/docs/) | итоговый отчёт (`Курсовая_работа.docx` / `.pdf`, 39 с., 9 рисунков), задание (`Задание_на_КР.docx`), исходники `report.md` / `report.html`, рисунки и скриншоты панели |
+| [`coursework/docs/`](coursework/docs/) | итоговый отчёт (`Курсовая_работа.docx` / `.pdf`, 44 с., 9 рисунков), задание (`Задание_на_КР.docx`), исходники `report.md` / `report.html`, рисунки и скриншоты панели |
 | [`coursework/integration/`](coursework/integration/) | интеграционный контур: ETL, PostgreSQL, FastAPI-сервис прогнозирования, MQTT, RabbitMQ, веб-панель на React + ECharts, Docker Compose, 15 pytest-тестов, скрипты и README |
 | [`coursework/presentation/`](coursework/presentation/) | презентация к семинару `Презентация_к_защите.pptx` / `.pdf` (15 слайдов, 16:9, заметки докладчика), речь и тайминг, скрипты сборки |
 | [`coursework/presentation/demo/`](coursework/presentation/demo/) | **демо-видео** `DrillingForecast_demo.mp4` (2:15, 1080p, озвучка и подписи), постер и скрипты записи |
